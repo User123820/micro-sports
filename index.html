@@ -72,4 +72,102 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 function show(id){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
+<div id="ms-auth" style="background:#1b1b1b;color:#fff;padding:20px;margin:20px auto;border:1px solid #ed1c24;border-radius:14px;max-width:500px;font-family:Arial,sans-serif">
+  <h2 style="color:#ed1c24">MICRO SPORTS</h2>
+  <h3>Acceso de usuarios</h3>
+  <input id="ms-name" placeholder="Tu nombre" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+  <input id="ms-email" type="email" placeholder="Correo electrónico" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+  <input id="ms-pass" type="password" placeholder="Contraseña (mínimo 6 caracteres)" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+  <button id="ms-register" style="width:100%;padding:13px;margin-top:8px;background:#ed1c24;color:white;border:0;border-radius:8px">Crear cuenta</button>
+  <button id="ms-login" style="width:100%;padding:13px;margin-top:8px;background:#333;color:white;border:1px solid #ed1c24;border-radius:8px">Iniciar sesión</button>
+  <button id="ms-reset" style="width:100%;padding:10px;margin-top:8px;background:transparent;color:white;border:0">Olvidé mi contraseña</button>
+  <div id="ms-user" hidden>
+    <p id="ms-welcome"></p>
+    <button id="ms-logout" style="padding:12px;background:#ed1c24;color:white;border:0;border-radius:8px">Cerrar sesión</button>
+  </div>
+  <div id="ms-newpass" hidden>
+    <input id="ms-new-password" type="password" placeholder="Nueva contraseña" style="width:100%;padding:12px;box-sizing:border-box">
+    <button id="ms-update" style="padding:12px;margin-top:8px">Guardar nueva contraseña</button>
+  </div>
+  <p id="ms-message" style="color:#fff;font-size:14px"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const MS_URL = "https://joidlccikqonkvmqzdmg.supabase.co";
+const MS_KEY = "sb_publishable_HEnXOkhqYR1f5UAAZ9HqXg_u6y-lWF0";
+const msClient = window.supabase.createClient(MS_URL, MS_KEY);
+
+const ms = id => document.getElementById("ms-" + id);
+const msg = text => ms("message").textContent = text;
+
+function showUser(user) {
+  ms("user").hidden = !user;
+  ms("name").hidden = !!user;
+  ms("email").hidden = !!user;
+  ms("pass").hidden = !!user;
+  ms("register").hidden = !!user;
+  ms("login").hidden = !!user;
+  ms("reset").hidden = !!user;
+  if (user) {
+    ms("welcome").textContent = "Sesión iniciada: " + user.email;
+  }
+}
+
+ms("register").onclick = async () => {
+  const email = ms("email").value.trim();
+  const password = ms("pass").value;
+  const name = ms("name").value.trim();
+  if (!email || password.length < 6) return msg("Escribe un correo y una contraseña de al menos 6 caracteres.");
+  const { error } = await msClient.auth.signUp({
+    email, password,
+    options: { data: { display_name: name } }
+  });
+  msg(error ? error.message : "Registro enviado. Revisa tu correo para confirmar la cuenta.");
+};
+
+ms("login").onclick = async () => {
+  const { data, error } = await msClient.auth.signInWithPassword({
+    email: ms("email").value.trim(),
+    password: ms("pass").value
+  });
+  if (error) return msg(error.message);
+  showUser(data.user);
+  msg("¡Bienvenido a MICRO SPORTS!");
+};
+
+ms("reset").onclick = async () => {
+  const email = ms("email").value.trim();
+  if (!email) return msg("Escribe primero tu correo electrónico.");
+  const { error } = await msClient.auth.resetPasswordForEmail(email);
+  msg(error ? error.message : "Te enviamos un enlace para recuperar tu contraseña.");
+};
+
+ms("logout").onclick = async () => {
+  const { error } = await msClient.auth.signOut();
+  msg(error ? error.message : "Sesión cerrada.");
+  showUser(null);
+};
+
+ms("update").onclick = async () => {
+  const password = ms("new-password").value;
+  if (password.length < 6) return msg("La contraseña debe tener al menos 6 caracteres.");
+  const { error } = await msClient.auth.updateUser({ password });
+  msg(error ? error.message : "Contraseña actualizada.");
+  if (!error) ms("newpass").hidden = true;
+};
+
+msClient.auth.onAuthStateChange((event, session) => {
+  showUser(session?.user || null);
+  if (event === "PASSWORD_RECOVERY") {
+    ms("newpass").hidden = false;
+    msg("Escribe tu nueva contraseña.");
+  }
+});
+
+msClient.auth.getSession().then(({ data }) => {
+  showUser(data.session?.user || null);
+});
+</script>
+
 </body></html>
