@@ -1,0 +1,13 @@
+MICRO SPORTS - PROTOTIPO ANDROID/PWA
+
+Archivos:
+- index.html: aplicación de demostración con navegación.
+- manifest.webmanifest: identidad instalable MICRO SPORTS.
+- sw.js: caché básica para funcionamiento offline inicial.
+
+Para publicar:
+1. Sube los tres archivos principales a la raíz del repositorio GitHub.
+2. En Settings > Pages, selecciona Deploy from a branch, branch main y carpeta /(root).
+3. Espera la publicación y abre la URL de GitHub Pages.
+
+AVISO: partidos, marcadores, tablas y noticias son ejemplos. No son datos reales ni en vivo.

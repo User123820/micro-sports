@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MICRO SPORTS</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#252525;--red:#ed1c24;--white:#f7f7f7;--muted:#b8b8b8;--line:#393939}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:17px 16px;background:#090909;border-bottom:2px solid var(--red);position:sticky;top:0;z-index:2}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:45px;height:45px;border:2px solid var(--red);border-radius:13px;display:grid;place-items:center;background:#1b1b1b;font-size:25px}
+h1{font-size:19px;letter-spacing:1.1px;margin:0;font-weight:900}.tag{font-size:11px;color:#ccc;margin-top:2px}
+main{padding:15px 14px 90px;max-width:700px;margin:auto}.eyebrow{color:#ff454b;font-size:11px;font-weight:850;letter-spacing:1.3px;text-transform:uppercase}
+h2{font-size:20px;margin:5px 0 12px}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#3a090b,#1b1b1b 70%);border-color:#772126;padding:19px}.hero h2{font-size:24px;margin:7px 0}.hero p{color:#e1dada;font-size:13px;line-height:1.5;margin:0}
+.notice{font-size:12px;color:#f3dca7;background:#382d19;border:1px solid #68512b;padding:10px 12px;border-radius:12px;line-height:1.45}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-top:21px}.sectionhead h2{margin:0;font-size:17px}
+.pill{background:#491316;color:#ffb9bc;border-radius:30px;padding:6px 10px;font-size:10px;font-weight:800}
+.modegrid,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mode{border:1px solid #652126;background:#211719;border-radius:15px;padding:15px;min-height:116px}
+.mode .emoji{font-size:27px}.mode strong{display:block;margin-top:8px;font-size:14px}.mode small{display:block;color:#c8babb;margin-top:4px;font-size:11px;line-height:1.35}
+.match{display:flex;align-items:center;justify-content:space-between;gap:8px}.team{flex:1;text-align:center;font-weight:700;font-size:12px}.crest{font-size:25px;display:block;margin-bottom:5px}.score{text-align:center;min-width:65px;font-size:20px;font-weight:900}.score small{display:block;font-size:9px;color:var(--muted);font-weight:650}
+.clubcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}.clubcard span{font-size:25px}.clubcard strong{display:block;font-size:12px;margin-top:5px}
+.row{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.rank{color:#ff454b;font-weight:900;width:20px}.club{flex:1;font-size:13px;font-weight:650}.pts{font-weight:850}
+.newsitem{padding:12px 0;border-bottom:1px solid var(--line)}.newsitem:last-child{border:0}.newsitem strong{font-size:13px}.newsitem p{font-size:12px;color:var(--muted);line-height:1.45;margin:5px 0 0}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#090909;border-top:1px solid #3d292a;display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:3}
+.tabs button{background:none;border:0;color:#aaa;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px;min-width:55px}.tabs button b{font-size:19px;font-weight:500}.tabs button.active{color:#ff454b}
+footer{text-align:center;color:#888;font-size:10px;padding:20px 0}
+button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">⚽</div><div><h1>MICRO SPORTS</h1><div class="tag">Fútbol colombiano · Fútbol sala · Microfútbol</div></div></div></header>
+<main>
+<section id="inicio">
+<div class="card hero"><div class="eyebrow">La pasión se vive aquí</div><h2>Todo el fútbol colombiano, en un solo lugar 🇨🇴</h2><p>Sigue el fútbol de cancha, el fútbol sala y el microfútbol. Clubes, torneos, resultados y actualidad deportiva.</p></div>
+<div class="notice">Prototipo de demostración: los marcadores, tablas y titulares son ejemplos. Aún no están conectados a resultados oficiales ni en vivo.</div>
+<div class="sectionhead"><h2>Explora las modalidades</h2><span class="pill">MICRO SPORTS</span></div>
+<div class="modegrid">
+<div class="mode" onclick="show('cancha')"><span class="emoji">🏟️</span><strong>Fútbol de cancha</strong><small>Liga colombiana, clubes y torneos.</small></div>
+<div class="mode" onclick="show('micro')"><span class="emoji">🥅</span><strong>Microfútbol y sala</strong><small>Campeonatos, equipos y resultados.</small></div>
+</div>
+<div class="sectionhead"><h2>Partido destacado</h2><span class="pill">EJEMPLO</span></div>
+<div class="card match"><div class="team"><span class="crest">🟢</span>Atlético Nacional</div><div class="score">2 - 1<small>FINAL · DEMO</small></div><div class="team"><span class="crest">🔴</span>América</div></div>
+<div class="sectionhead"><h2>Secciones</h2></div>
+<div class="grid">
+<div class="clubcard" onclick="show('partidos')"><span>📅</span><strong>Partidos</strong></div>
+<div class="clubcard" onclick="show('tabla')"><span>🏆</span><strong>Posiciones</strong></div>
+<div class="clubcard" onclick="show('equipos')"><span>🛡️</span><strong>Equipos</strong></div>
+<div class="clubcard" onclick="show('noticias')"><span>📰</span><strong>Noticias</strong></div>
+</div>
+</section>
+<section id="cancha" hidden><div class="eyebrow">Modalidad</div><h2>Fútbol de cancha</h2><div class="card"><p>Competencias profesionales y aficionadas del fútbol colombiano.</p><div class="row"><span>🏆</span><span class="club">Liga colombiana</span><span class="pill">PRÓXIMO</span></div><div class="row"><span>🏆</span><span class="club">Copa Colombia</span><span class="pill">PRÓXIMO</span></div><div class="row"><span>🏆</span><span class="club">Torneos regionales</span><span class="pill">PRÓXIMO</span></div></div></section>
+<section id="micro" hidden><div class="eyebrow">Modalidad</div><h2>Microfútbol y fútbol sala</h2><div class="card"><p>Un espacio para torneos de microfútbol, fútbol sala, equipos locales y campeonatos aficionados.</p><div class="row"><span>🥅</span><span class="club">Torneos de microfútbol</span></div><div class="row"><span>⚽</span><span class="club">Fútbol sala</span></div><div class="row"><span>📍</span><span class="club">Campeonatos locales y regionales</span></div><div class="notice">Más adelante podremos permitir que organizadores registren equipos, fechas y resultados.</div></div></section>
+<section id="partidos" hidden><div class="eyebrow">Calendario</div><h2>Partidos</h2><div class="notice">Ejemplos visuales. Próximamente conectaremos calendarios y marcadores verificados.</div><div class="card match"><div class="team"><span class="crest">🔵</span>Millonarios</div><div class="score">VS<small>POR JUGAR</small></div><div class="team"><span class="crest">🟢</span>Deportivo Cali</div></div><div class="card match"><div class="team"><span class="crest">🟡</span>Junior</div><div class="score">VS<small>POR JUGAR</small></div><div class="team"><span class="crest">🔴</span>DIM</div></div></section>
+<section id="tabla" hidden><div class="eyebrow">Torneo</div><h2>Tabla de posiciones</h2><div class="notice">Clasificación ficticia para mostrar el diseño; no representa la tabla actual.</div><div class="card"><div class="row"><span class="rank">#</span><span class="club">Equipo</span><span class="pts">PTS</span></div><div class="row"><span class="rank">1</span><span class="club">🟢 Atlético Nacional</span><span class="pts">0</span></div><div class="row"><span class="rank">2</span><span class="club">🔵 Millonarios</span><span class="pts">0</span></div><div class="row"><span class="rank">3</span><span class="club">🔴 América de Cali</span><span class="pts">0</span></div><div class="row"><span class="rank">4</span><span class="club">🟡 Junior</span><span class="pts">0</span></div></div></section>
+<section id="equipos" hidden><div class="eyebrow">Clubes</div><h2>Equipos colombianos</h2><div class="grid"><div class="clubcard"><span>🟢</span><strong>Atlético Nacional</strong></div><div class="clubcard"><span>🔵</span><strong>Millonarios</strong></div><div class="clubcard"><span>🔴</span><strong>América de Cali</strong></div><div class="clubcard"><span>🦈</span><strong>Junior</strong></div><div class="clubcard"><span>🟢</span><strong>Deportivo Cali</strong></div><div class="clubcard"><span>🔴</span><strong>Independiente Medellín</strong></div><div class="clubcard"><span>⚪</span><strong>Once Caldas</strong></div><div class="clubcard"><span>🟠</span><strong>Deportes Tolima</strong></div></div></section>
+<section id="noticias" hidden><div class="eyebrow">Actualidad</div><h2>Noticias</h2><div class="notice">Los titulares siguientes son ejemplos, no noticias actuales verificadas.</div><div class="card"><div class="newsitem"><strong>⚽ Se prepara una nueva jornada del fútbol colombiano</strong><p>Espacio para previas, análisis y novedades de los torneos nacionales.</p></div><div class="newsitem"><strong>🥅 El microfútbol también tiene su lugar</strong><p>Espacio para resultados y noticias de campeonatos locales y regionales.</p></div></div></section>
+<section id="favoritos" hidden><div class="eyebrow">Personaliza</div><h2>Mis favoritos</h2><div class="card"><p class="muted">Próximamente podrás guardar tus equipos y torneos favoritos.</p></div></section>
+<footer>MICRO SPORTS · Proyecto independiente · Versión de prueba</footer>
+</main>
+<nav class="tabs">
+<button class="active" data-page="inicio" onclick="show('inicio')"><b>⌂</b>Inicio</button>
+<button data-page="partidos" onclick="show('partidos')"><b>◷</b>Partidos</button>
+<button data-page="tabla" onclick="show('tabla')"><b>🏆</b>Tabla</button>
+<button data-page="equipos" onclick="show('equipos')"><b>🛡</b>Equipos</button>
+<button data-page="noticias" onclick="show('noticias')"><b>▤</b>Noticias</button>
+</nav>
+<script>
+function show(id){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>

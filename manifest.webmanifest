@@ -1,0 +1,9 @@
+{
+  "name": "MICRO SPORTS",
+  "short_name": "MICRO SPORTS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "description": "Fútbol colombiano, fútbol sala y microfútbol"
+}
