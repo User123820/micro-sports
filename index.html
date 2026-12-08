@@ -170,4 +170,83 @@ msClient.auth.getSession().then(({ data }) => {
 });
 </script>
 
-</body></html>
+<style>
+#ms-pages { color:#fff; background:#111; min-height:75vh; padding:16px; font-family:Arial,sans-serif; }
+#ms-pages .ms-screen { display:none; }
+#ms-pages .ms-screen.active { display:block; }
+#ms-pages h2 { color:#ff3030; }
+#ms-pages .ms-card { background:#242424; padding:14px; border-radius:12px; margin:12px 0; }
+#ms-pages nav { position:sticky; bottom:0; display:flex; flex-wrap:wrap; gap:5px; background:#080808; padding:10px 0; }
+#ms-pages nav button { flex:1; min-width:28%; border:0; border-radius:8px; padding:11px 4px; background:#333; color:white; }
+#ms-pages nav button.selected { background:#d71920; }
+</style>
+
+<div id="ms-pages">
+  <section class="ms-screen active" id="ms-inicio">
+    <h2>MICRO SPORTS</h2>
+    <p>Todo el fútbol en un solo lugar.</p>
+    <div class="ms-card">
+      <h3>Bienvenido</h3>
+      <p>Fútbol colombiano y microfútbol.</p>
+    </div>
+  </section>
+
+  <section class="ms-screen" id="ms-partidos">
+    <h2>Partidos</h2>
+    <div class="ms-card">Aquí aparecerán los próximos partidos.</div>
+  </section>
+
+  <section class="ms-screen" id="ms-tabla">
+    <h2>Tabla de posiciones</h2>
+    <div class="ms-card">Aquí aparecerán las posiciones de los equipos.</div>
+  </section>
+
+  <section class="ms-screen" id="ms-equipos">
+    <h2>Equipos</h2>
+    <div class="ms-card">Aquí aparecerán los equipos registrados.</div>
+  </section>
+
+  <section class="ms-screen" id="ms-noticias">
+    <h2>Noticias</h2>
+    <div class="ms-card">Aquí aparecerán las noticias deportivas.</div>
+  </section>
+
+  <section class="ms-screen" id="ms-cuenta">
+    <h2>Mi cuenta</h2>
+    <div class="ms-card">
+      <p>Accede o regístrate para usar MICRO SPORTS.</p>
+      <div id="ms-auth-area">
+        <p>El acceso de usuarios se encuentra en la sección de autenticación existente.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="Menú principal">
+    <button class="selected" data-page="inicio">Inicio</button>
+    <button data-page="partidos">Partidos</button>
+    <button data-page="tabla">Tabla</button>
+    <button data-page="equipos">Equipos</button>
+    <button data-page="noticias">Noticias</button>
+    <button data-page="cuenta">Mi cuenta</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  const app = document.getElementById('ms-pages');
+  if (!app) return;
+  const buttons = app.querySelectorAll('nav button');
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      app.querySelectorAll('.ms-screen').forEach(screen => screen.classList.remove('active'));
+      const screen = app.querySelector('#ms-' + button.dataset.page);
+      if (screen) screen.classList.add('active');
+      buttons.forEach(item => item.classList.remove('selected'));
+      button.classList.add('selected');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
