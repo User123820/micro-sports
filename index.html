@@ -67,6 +67,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 <button data-page="tabla" onclick="show('tabla')"><b>🏆</b>Tabla</button>
 <button data-page="equipos" onclick="show('equipos')"><b>🛡</b>Equipos</button>
 <button data-page="noticias" onclick="show('noticias')"><b>▤</b>Noticias</button>
+<button data-page="cuenta" onclick="show('cuenta')"><b>👤</b>Mi cuenta</button>
 </nav>
 <script>
 function show(id){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
